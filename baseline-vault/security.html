@@ -55,7 +55,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Authorisation</td>
-<td>Jira reads use <code>asUser()</code> so users see only what Jira allows them. Creating, editing and deleting requirement sets and deleting baselines require project admin (checked server-side with Jira&#39;s mypermissions API).</td>
+<td>Jira reads use <code>asUser()</code>. Every request checks that the user may browse the project. When a saved baseline is opened, the app asks Jira as the current user which of its issues and linked issues they may see and withholds the content of the others (a requirement then shows only its key); if that check fails, nothing is returned. Only the person who started a baseline can finish it. Creating, editing and deleting requirement sets and deleting baselines require project admin (checked server-side with Jira&#39;s mypermissions API).</td>
 </tr>
 <tr>
 <td>Input validation</td>
@@ -67,7 +67,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Personal data</td>
-<td>Only the creator&#39;s Atlassian account ID. No names, emails or avatars stored (names are looked up when shown). User fields (assignee, reporter, user pickers) are never offered or recorded; @mentions are stored as &quot;@user&quot;. A weekly scheduled trigger reports stored account IDs to Atlassian&#39;s personal data reporting API; closed accounts are erased from every baseline.</td>
+<td>The app itself adds only the creator&#39;s Atlassian account ID; it stores no names, emails or avatars of Jira users (names are looked up when shown). Issue text is copied as written, including any personal data typed into it. User fields (assignee, reporter, user pickers) are never offered or recorded, and neither are Epic Link and Parent Link, which hold another issue; @mentions are stored as &quot;@user&quot;. A weekly scheduled trigger reports stored account IDs to Atlassian&#39;s personal data reporting API; closed accounts are erased from every baseline.</td>
 </tr>
 <tr>
 <td>Integrity</td>
@@ -83,7 +83,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Retention / deletion</td>
-<td>Admin deletion in the app; on uninstall Atlassian deletes app storage per Forge rules.</td>
+<td>Admin deletion in the app; after uninstalling, Atlassian keeps app storage for 28 days and then deletes it.</td>
 </tr>
 <tr>
 <td>Output safety</td>
@@ -95,7 +95,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Testing</td>
-<td>11 automated tests (fake Jira and storage): paging, chunking, fingerprint and tamper detection, permissions, license, input validation, personal data handling. End-to-end test on a real Jira Cloud site on 2026-11-14.</td>
+<td>51 automated tests (fake Jira and storage): what a reader may see in a saved baseline, project limit of filters, comparison, paging, chunking, fingerprint and tamper detection, permissions, license, input validation, personal data handling. End-to-end test on a real Jira Cloud site on 2026-11-14.</td>
 </tr>
 <tr>
 <td>Logging</td>
@@ -107,7 +107,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Incident response</td>
-<td>Notify Atlassian within 48 hours of a confirmed security incident (Marketplace Partner Agreement), and affected customers without undue delay and within 48 hours (our DPA).</td>
+<td>Notify Atlassian promptly and within 24 hours of a confirmed or suspected security incident (Atlassian&#39;s incident guidelines), and affected customers without undue delay and within 48 hours (our DPA).</td>
 </tr>
 <tr>
 <td>Data Processing Addendum</td>
@@ -119,7 +119,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Dependency scanning</td>
-<td>Automated <code>npm audit</code> scans of backend and UI dependencies before each release (last run 2026-11-14: no critical or high findings in shipped code; a patched prosemirror-view is pinned).</td>
+<td>Automated <code>npm audit</code> scans of backend and UI dependencies before each release (last run 2026-12-23: no critical or high findings in shipped code; a patched prosemirror-view is pinned).</td>
 </tr>
 </tbody></table></div>
 

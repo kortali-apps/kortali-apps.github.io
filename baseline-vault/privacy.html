@@ -45,15 +45,18 @@ sends no data outside Atlassian.</p>
 <ul>
 <li><strong>Jira issue data</strong> in the requirement sets you define: key, summary, description, status, priority, issue type,
 links to other issues (key, type, status, summary) and any extra fields an administrator selects.
-The app reads it with the permissions of the person using the app.</li>
+The app reads it with the permissions of the person using the app. When a saved baseline is opened, it shows only
+the content of issues that person may see in Jira.</li>
 <li><strong>Requirement set settings</strong> created by project administrators (name, JQL, issue and link types, field list).</li>
 <li><strong>Baseline records:</strong> the frozen issue data above, plus the baseline&#39;s name, note, creation time, and the
 Atlassian account ID of the person who created it.</li>
 </ul>
 <h2>Personal data</h2>
-<p>The only personal data the app stores is the Atlassian account ID of the person who created a baseline.</p>
+<p>The app itself adds one piece of personal data: the Atlassian account ID of the person who created a baseline. Issue
+text is copied as written, so personal data that someone typed into a recorded field, such as a description, is in the
+baseline too.</p>
 <ul>
-<li>Names, email addresses and avatars are never stored. The creator&#39;s name is looked up from Jira each time it
+<li>The app does not store the names, email addresses or avatars of Jira users. The creator&#39;s name is looked up from Jira each time it
 is shown.</li>
 <li>Fields that hold people (assignee, reporter, user pickers) are never recorded in baselines. @mentions in
 descriptions are recorded as &quot;@user&quot;.</li>
@@ -68,8 +71,8 @@ provided by Atlassian. We (the vendor) cannot access your stored data.</p>
 <p>No cookies, no tracking, no analytics, no advertising, no sale or sharing of data, no transfer outside Atlassian.</p>
 <h2>Retention and deletion</h2>
 <p>Requirement sets and baselines remain until a project administrator deletes them in the app. If you uninstall
-the app, Atlassian deletes the app&#39;s stored data for your site according to the Forge platform&#39;s data retention
-rules.</p>
+the app, Atlassian keeps the app&#39;s stored data for your site for
+<a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">28 days</a> and then deletes it.</p>
 <h2>Your rights</h2>
 <p>Your organisation controls the data. For any request about personal data processed through the app, contact
 your Atlassian site administrator, or us at <a href="mailto:hello@provecore.com">hello@provecore.com</a>; we will help where we can, although we hold no copy.</p>
