@@ -25,7 +25,7 @@ footer .bar{display:block}
 <nav><a href="../baseline-vault/">Baseline Vault</a><a href="../baseline-vault/docs.html">User guide</a><a href="../baseline-vault/privacy.html">Privacy</a><a href="../baseline-vault/security.html" class="on">Security</a><a href="../support.html">Support</a></nav></div></header>
 <main>
 <h1>Security – Baseline Vault for Jira</h1>
-<p>How the app protects your data. Last updated: 2026-11-15.</p>
+<p>How the app protects your data. Last updated: 2026-12-27.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -43,7 +43,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Runs on Atlassian</td>
-<td>Eligible: <code>forge eligibility</code> confirmed it for production version 3.1.0, the version submitted to the Marketplace (2026-11-14), and for version 3.2.0 with the corrected license check (2026-11-15).</td>
+<td>Eligible: <code>forge eligibility</code> confirmed it for production version 3.1.0, the version submitted to the Marketplace (2026-11-14), and for version 3.2.0 with the corrected license check (2026-11-15). The current version 3.3.0 (2026-12-24) is marked Runs on Atlassian too and has the same permissions.</td>
 </tr>
 <tr>
 <td>Custom UI content permission</td>
@@ -55,7 +55,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Authorisation</td>
-<td>Jira reads use <code>asUser()</code>. Every request checks that the user may browse the project. When a saved baseline is opened, the app asks Jira as the current user which of its issues and linked issues they may see and withholds the content of the others (a requirement then shows only its key); if that check fails, nothing is returned. Only the person who started a baseline can finish it. Creating, editing and deleting requirement sets and deleting baselines require project admin (checked server-side with Jira&#39;s mypermissions API).</td>
+<td>Jira reads use <code>asUser()</code>. Every request checks that the user may browse the project. When a saved baseline is opened, the app asks Jira as the current user which of its issues and linked issues they may see and withholds the content of the others (a requirement then shows only its key and internal ID); if that check fails, nothing is returned. Only the person who started a baseline can finish it. Creating, editing and deleting requirement sets and deleting finished baselines require project admin (checked server-side with Jira&#39;s mypermissions API).</td>
 </tr>
 <tr>
 <td>Input validation</td>
@@ -63,7 +63,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Data stored</td>
-<td>Requirement set settings; baseline metadata (name, note, timestamps, creator account ID); baseline records (issue fields chosen by admins). Stored in Forge KVS for the customer&#39;s site.</td>
+<td>Requirement set settings; baseline metadata (name, note, timestamps, creator account ID, filter and field list); baseline records (summary, description, status, priority, type, last-updated time, IDs and links, plus the fields chosen by admins). Stored in Forge KVS for the customer&#39;s site.</td>
 </tr>
 <tr>
 <td>Personal data</td>
@@ -71,7 +71,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Integrity</td>
-<td>Each baseline has a chained SHA-256 fingerprint over its stored chunks; a verify function recomputes it. Finalised baselines cannot be modified through the app.</td>
+<td>Each baseline has a chained SHA-256 fingerprint over its stored chunks; a verify function recomputes it. It shows a change to the stored requirement content; it is not a digital signature and does not cover name, note, date, creator or filter. Finalised baselines cannot be modified through the app.</td>
 </tr>
 <tr>
 <td>Encryption</td>
@@ -95,7 +95,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Testing</td>
-<td>51 automated tests (fake Jira and storage): what a reader may see in a saved baseline, project limit of filters, comparison, paging, chunking, fingerprint and tamper detection, permissions, license, input validation, personal data handling. End-to-end test on a real Jira Cloud site on 2026-11-14.</td>
+<td>51 automated tests (fake Jira and storage): what a reader may see in a saved baseline, project limit of filters, comparison, paging, chunking, fingerprint and tamper detection, permissions, license, input validation, personal data handling. End-to-end test on a real Jira Cloud site on 2026-11-14; traceability, view and compare checked again on our test site on 2026-12-24 with the code of version 3.3.0. The check of hidden issues is covered by automated tests; a live test with a restricted issue is still open.</td>
 </tr>
 <tr>
 <td>Logging</td>
@@ -107,7 +107,7 @@ footer .bar{display:block}
 </tr>
 <tr>
 <td>Incident response</td>
-<td>Notify Atlassian promptly and within 24 hours of a confirmed or suspected security incident (Atlassian&#39;s incident guidelines), and affected customers without undue delay and within 48 hours (our DPA).</td>
+<td>Our commitment: notify Atlassian promptly and within 24 hours of a confirmed or suspected security incident (Atlassian&#39;s incident guidelines), and affected customers without undue delay and within 48 hours (our DPA).</td>
 </tr>
 <tr>
 <td>Data Processing Addendum</td>

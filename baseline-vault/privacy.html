@@ -25,18 +25,25 @@ footer .bar{display:block}
 <nav><a href="../baseline-vault/">Baseline Vault</a><a href="../baseline-vault/docs.html">User guide</a><a href="../baseline-vault/privacy.html" class="on">Privacy</a><a href="../baseline-vault/security.html">Security</a><a href="../support.html">Support</a></nav></div></header>
 <main>
 <h1>Privacy policy – Baseline Vault for Jira</h1>
-<p>Last updated: 2026-11-15</p>
+<p>Last updated: 2026-12-27</p>
 <p><strong>Vendor:</strong> ProveCore Apps (Abdelfattah Kortali, Algeria). Contact: <a href="mailto:hello@provecore.com">hello@provecore.com</a>.</p>
+<p><strong>In short</strong></p>
+<ul>
+<li>The app only reads Jira and never changes your issues. It keeps its data in Atlassian&#39;s storage for your site.</li>
+<li>The app sends no data outside Atlassian, and gives us no way to view what it stores.</li>
+<li>No tracking, no analytics, no advertising.</li>
+<li>The app sends us no issue or baseline data. What you send to our support, we read in Algeria.</li>
+</ul>
 <h2>Who is responsible</h2>
 <p>ProveCore Apps, not Atlassian, is responsible for this app and for this policy. Atlassian&#39;s own privacy policy
 does not cover the use of this app.</p>
 <h2>Roles under data protection law (GDPR)</h2>
 <p>Your organisation decides what data is in your Jira site and is its controller. When the app processes that data
 for you, ProveCore Apps acts as a data processor. All processing happens inside Atlassian&#39;s Forge platform,
-where Atlassian hosts the app; ProveCore Apps has no access to the data stored by the app.</p>
+where Atlassian hosts the app; the app gives ProveCore Apps no way to view the data it stores.</p>
 <h2>Data Processing Addendum (DPA)</h2>
 <p>Our <a href="../dpa.html">Data Processing Addendum</a> sets out how ProveCore Apps processes personal data for you as a
-processor. It is free, is based on the standard Bonterms DPA, and lists our only subprocessor: Atlassian, which
+processor. It is free, is based on the standard Bonterms DPA, and lists the app&#39;s only subprocessor: Atlassian, which
 hosts the app.</p>
 <h2>What the app does with data</h2>
 <p>Baseline Vault runs entirely on Atlassian&#39;s Forge platform (&quot;Runs on Atlassian&quot;). It has no servers of its own and
@@ -44,21 +51,24 @@ sends no data outside Atlassian.</p>
 <h2>Data the app processes</h2>
 <ul>
 <li><strong>Jira issue data</strong> in the requirement sets you define: key, summary, description, status, priority, issue type,
+last-updated time, Jira&#39;s internal issue IDs,
 links to other issues (key, type, status, summary) and any extra fields an administrator selects.
 The app reads it with the permissions of the person using the app. When a saved baseline is opened, it shows only
 the content of issues that person may see in Jira.</li>
 <li><strong>Requirement set settings</strong> created by project administrators (name, JQL, issue and link types, field list).</li>
-<li><strong>Baseline records:</strong> the frozen issue data above, plus the baseline&#39;s name, note, creation time, and the
-Atlassian account ID of the person who created it.</li>
+<li><strong>Baseline records:</strong> the frozen issue data above, plus the baseline&#39;s name, note, creation time, the filter and field
+list used, and the Atlassian account ID of the person who created it.</li>
 </ul>
 <h2>Personal data</h2>
 <p>The app itself adds one piece of personal data: the Atlassian account ID of the person who created a baseline. Issue
 text is copied as written, so personal data that someone typed into a recorded field, such as a description, is in the
-baseline too.</p>
+baseline too. The same is true for filters, baseline names and notes: please do not put names or account IDs in them, because
+the weekly check below does not cover them.</p>
 <ul>
 <li>The app does not store the names, email addresses or avatars of Jira users. The creator&#39;s name is looked up from Jira each time it
 is shown.</li>
-<li>Fields that hold people (assignee, reporter, user pickers) are never recorded in baselines. @mentions in
+<li>Jira&#39;s fields that hold people (assignee, reporter, user pickers) are never recorded in baselines. A text field of another
+app that contains a name is copied as written. @mentions in
 descriptions are recorded as &quot;@user&quot;.</li>
 <li>Once a week the app reports the stored account IDs to Atlassian&#39;s personal data reporting API, as Atlassian
 requires of apps. When Atlassian reports an account as closed, the app erases that account ID from every
@@ -66,11 +76,16 @@ baseline, which then shows &quot;Former user&quot;. The frozen requirement conte
 </ul>
 <h2>Where it is stored</h2>
 <p>Only in Atlassian&#39;s Forge storage for your Atlassian site. Data residency follows your site&#39;s settings as
-provided by Atlassian. We (the vendor) cannot access your stored data.</p>
+provided by Atlassian. The app gives us (the vendor) no way to view your stored data.</p>
 <h2>What the app does not do</h2>
-<p>No cookies, no tracking, no analytics, no advertising, no sale or sharing of data, no transfer outside Atlassian.</p>
+<p>The app has no cookies, tracking, analytics or advertising. It does not sell or share data and sends none outside Atlassian.
+What you send to our support is described under &quot;Support requests&quot;.</p>
 <h2>Retention and deletion</h2>
-<p>Requirement sets and baselines remain until a project administrator deletes them in the app. If you uninstall
+<p>Requirement sets and baselines remain until a project administrator deletes them in the app. Deleting an issue or a project in
+Jira does not delete its copy in a baseline. To erase a copy, a project administrator deletes every baseline that contains it; single
+issues cannot be removed from a baseline. The key and summary of an issue can also be stored as a link of another requirement, so note the
+baselines concerned before you delete the issue. Do this before you delete the project. Without an active license the app cannot be opened,
+so export or delete what you need before the license ends. If you uninstall
 the app, Atlassian keeps the app&#39;s stored data for your site for
 <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">28 days</a> and then deletes it.</p>
 <h2>Your rights</h2>
@@ -79,7 +94,7 @@ your Atlassian site administrator, or us at <a href="mailto:hello@provecore.com"
 <h2>Support requests</h2>
 <p>When you contact us by email or through our <a href="https://provecoreapps.atlassian.net/servicedesk/customer/portal/1">help center</a> (hosted by Atlassian Jira Service
 Management), we receive what you send us, such as your name, email address and the content of your request. We
-use it only to answer you, keep it while it is needed for your support case, and delete it on request.</p>
+read it in Algeria, use it only to answer you (email reaches us through Cloudflare&#39;s email routing and Google&#39;s Gmail), keep it while it is needed for your support case, and delete it on request.</p>
 <h2>Changes</h2>
 <p>We will publish any change to this policy on this page with a new date.</p>
 

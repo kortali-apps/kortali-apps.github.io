@@ -25,6 +25,8 @@ footer .bar{display:block}
 <nav><a href="../baseline-vault/">Baseline Vault</a><a href="../baseline-vault/docs.html" class="on">User guide</a><a href="../baseline-vault/privacy.html">Privacy</a><a href="../baseline-vault/security.html">Security</a><a href="../support.html">Support</a></nav></div></header>
 <main>
 <h1>Baseline Vault – user guide</h1>
+<p>See what changed in your requirements since they were agreed, and which ones have no test linked. Free on sites with up to
+10 users.</p>
 <h2>Open the app</h2>
 <p>Open any Jira project and look at the row of tabs at the top: choose <strong>Baselines &amp; Traceability</strong>. If you do not see it,
 open <strong>More</strong> at the end of that row. In Jira Service Management projects it is in the left navigation.
@@ -45,14 +47,14 @@ which have open Bugs. Try <strong>Export CSV</strong> and <strong>Export report<
 <li>Edit the description or status of one Story, then open <strong>Compare</strong>: From &quot;Review 1&quot;, To &quot;Current Jira data&quot;,
 <strong>Compare</strong>. The change is shown word by word; export it as CSV or a printable report.</li>
 </ol>
-<p>Sites with up to 10 users can use the app free of charge. Nothing leaves your Atlassian site at any step.</p>
+<p>The app sends nothing outside Atlassian; the files you export are yours to keep safe.</p>
 <h2>1. Define a requirement set (project administrators)</h2>
 <p>A requirement set tells the app which issues are requirements and how to read their links.</p>
 <ul>
 <li><strong>Name:</strong> for example &quot;System requirements&quot;.</li>
 <li><strong>Which issues are requirements:</strong> JQL applied inside this project, for example <code>issuetype = Requirement</code>.
 Leave empty to include every issue in the project. Any <code>ORDER BY</code> is ignored; results are ordered by key.</li>
-<li><strong>Test issue types:</strong> issues of these types verify a requirement (for example Test).</li>
+<li><strong>Test issue types:</strong> an issue of one of these types, linked to a requirement, counts as its test (for example Test).</li>
 <li><strong>Implementation issue types:</strong> for example Story and Task.</li>
 <li><strong>Defect issue types:</strong> for example Bug. A defect counts as open until its status category is Done.</li>
 <li><strong>Link types to follow:</strong> leave all unselected to follow every link type.</li>
@@ -63,45 +65,59 @@ are not offered and never copied into a baseline; @mentions in descriptions are 
 <h2>2. Traceability matrix</h2>
 <p>Choose <strong>Analyze traceability</strong>. The app reads the requirements with your own Jira permissions and shows:
 coverage by tests, tests done, implementation items and open defects for each requirement.
+A requirement counts as covered when at least one test issue is linked to it, whatever its status. &quot;Tests done&quot; means the status
+category of the test issue is Done; the app does not read test results.
 Use the filters to list gaps, then <strong>Export CSV</strong> or <strong>Export report</strong> (a printable HTML file; print it to PDF).
 Nothing is stored by this view.</p>
 <h2>3. Baselines</h2>
 <p>Choose <strong>Baselines › Create baseline</strong>, give it a name and an optional note, and confirm. The app stores the
 current content of every requirement in the set that you can see in Jira. Baselines cannot be edited.</p>
 <p><strong>Fingerprint and verification.</strong> Every baseline gets a SHA-256 fingerprint computed over its stored content in
-order. <strong>Verify</strong> recomputes it and confirms the baseline is unchanged since it was saved.</p>
+order. <strong>Verify</strong> recomputes it and confirms that the stored requirement content is unchanged since it was saved.
+Name, note, date, creator and filter are not covered. The fingerprint is not a digital signature: keep the printed baseline
+report, which carries it, if you want to compare later.</p>
 <p><strong>View and export.</strong> <strong>View</strong> lists the stored requirements, including the description as it was at the time,
 and exports CSV or a printable report with the baseline details and fingerprint.</p>
 <p>Who can do what: anyone who can open the project page can view, export, verify and create baselines.
-Only project administrators can edit or delete requirement sets and delete baselines. Only the person who started a
+Only project administrators can edit or delete requirement sets and delete finished baselines. Deleting a requirement set also
+deletes all its baselines. Only the person who started a
 baseline can finish it.</p>
-<p><strong>What you see in a saved baseline.</strong> Each time a baseline is opened, compared or exported, the app asks Jira which of its
-issues and linked issues you may see. For the others it shows no content: a requirement appears only with its key, a
+<p><strong>What you see in a saved baseline.</strong> Each time a baseline is opened or compared, the app asks Jira which of its
+issues and linked issues you may see; an export contains what was shown. For the others it shows no content: a requirement appears only with its key, a
 link only in a count. Jira gives the same answer for a deleted issue and for one you have no permission for, so the app
-cannot tell you which it is. The stored baseline and its fingerprint do not change.</p>
+cannot tell you which it is. The stored baseline and its fingerprint do not change.
+This means: once an issue is deleted in Jira, nobody can read its saved text in the app any more. If you need that
+text, export the baseline report before the issue is deleted.</p>
 <h2>4. Compare</h2>
 <p>Choose <strong>From</strong> (a baseline) and <strong>To</strong> (another baseline or the current Jira data), then <strong>Compare</strong>.
 You get added, removed and changed requirements; for each change the old and new values, with word-level
 highlights for descriptions and long text fields. Requirements are matched by their permanent Jira ID, so a new key is
-reported as a new key and not as a removed and an added requirement. Requirements that were deleted in Jira, or that you
+reported as a new key and not as a removed and an added requirement. An issue moved to another project, where you can still see it, no longer belongs to the
+current data of this project, so it is reported as removed. Requirements that were deleted in Jira, or that you
 may not see, are listed separately with their key and are not counted as removed. Fields recorded on only one side are
-not compared, and a note says so. Export CSV (one row per change) or a printable report.</p>
+not compared, and a note says so. Formatting and comments are
+not compared, and replacing one image by another is not detected. Export CSV (one row per change) or a printable report.</p>
 <h2>Limits</h2>
 <ul>
 <li>Descriptions and long text fields are stored up to 20,000 characters each (longer text is marked as truncated).
 Compare still detects a change after that point, but cannot show it. Baselines made before the version of December 2026 lack
 this check; Compare then says so.</li>
 <li>Up to 30 extra fields per requirement set. Large sets are read 100 issues at a time, with a progress bar.</li>
-<li>Baselines include only issues the creating user is allowed to see in Jira.</li>
+<li>Baselines include only issues the creating user is allowed to see in Jira. They are read page by page; the date shown is the
+moment saving finished.</li>
+<li>One issue with more than about 235 KB of recorded content stops the baseline; the message names the issue.</li>
+<li>Epic Link and Parent Link cannot be chosen as extra fields, because they hold another issue.</li>
+<li>Without an active license the app cannot be opened. Export or delete what you need before the
+license ends; the stored data stays until you uninstall.</li>
 </ul>
 <h2>Data and security</h2>
-<p>All data stays in your Atlassian site (Forge storage). The app makes no calls outside Atlassian, uses no
+<p>The app keeps its data in Atlassian&#39;s Forge storage for your site; files you export are in your hands. The app makes no calls outside Atlassian, uses no
 cookies, tracking or analytics, and reads Jira only with the permissions of the person using it. Saved baselines are
 checked against the reader&#39;s Jira permissions each time they are opened.
 The app itself adds one piece of personal data: the account ID of each baseline&#39;s creator; the name is looked up when
 shown. Issue text is copied as written, so a name typed into a description is in the baseline too.
 If that account is closed, the app erases the ID and the baseline shows &quot;Former user&quot;.
-See the privacy policy and the security answers for details.</p>
+See the <a href="privacy.html">privacy policy</a> and the <a href="security.html">security answers</a> for details, or <a href="../support.html">ask us</a>.</p>
 <h2>Uninstalling</h2>
 <p>Uninstalling removes the app. Its stored baselines and requirement sets are held in Atlassian&#39;s Forge storage for
 your site; Atlassian keeps them for <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">28 days after uninstalling</a> and then deletes them. Installing the app again

@@ -25,10 +25,10 @@ footer .bar{display:block}
 <nav><a href="../baseline-vault/" class="on">Baseline Vault</a><a href="../baseline-vault/docs.html">User guide</a><a href="../baseline-vault/privacy.html">Privacy</a><a href="../baseline-vault/security.html">Security</a><a href="../support.html">Support</a></nav></div></header>
 <main>
 <h1>Baseline Vault for Jira</h1>
-<p>Requirements baselines and traceability for Jira Cloud. Runs on Atlassian: no external servers, and no data
-leaves your Atlassian site.</p>
+<p>Requirements baselines and traceability for Jira Cloud. Runs on Atlassian: no external servers, and the app
+sends no data outside Atlassian.</p>
 <p>Teams that build regulated or safety-relevant products need to answer three questions quickly: <em>what did we
-agree on, what has changed since, and is every requirement verified?</em> Jira Cloud has no baselines, and its
+agree on, what has changed since, and which requirements have no tests?</em> Jira Cloud has no baselines, and its
 history view is per issue. Baseline Vault answers all three inside Jira.</p>
 <h2>Traceability at a glance</h2>
 <p><img src="../assets/1-traceability-920x450.png" alt="Traceability matrix with coverage cards"></p>
@@ -37,15 +37,17 @@ defects, with coverage percentage, filters for gaps, and CSV or printable report
 <h2>See exactly what changed</h2>
 <p><img src="../assets/2-compare-920x450.png" alt="Comparison of a baseline with current Jira data"></p>
 <p>Compare a baseline with today&#39;s data or with another baseline: added, removed and changed requirements, with
-word-level highlights in descriptions and link changes listed one by one.</p>
-<h2>Baselines you can trust</h2>
+word-level highlights in descriptions and link changes listed one by one. Requirements deleted in Jira are listed
+by key only, because the app no longer shows their text: see the <a href="docs.html">user guide</a>.</p>
+<h2>Baselines you can check later</h2>
 <p><img src="../assets/3-baselines-920x450.png" alt="Baselines with SHA-256 fingerprints"></p>
-<p>Freeze the text, status, priority, chosen fields and links of every requirement at a milestone. Baselines
-cannot be edited, and each one gets a chained SHA-256 fingerprint that anyone can verify later.</p>
+<p>Freeze the text, status, priority, chosen fields and links of the requirements you can see, at a milestone. Baselines
+cannot be edited, and each one gets a chained SHA-256 fingerprint: it shows
+later whether the stored requirement content changed.</p>
 <h2>Built for trust</h2>
 <ul>
 <li>Runs on Atlassian. Data residency follows your site.</li>
-<li>Reads Jira with each user&#39;s own permissions, and checks them again when a saved baseline is opened. Only project administrators can configure or delete.</li>
+<li>Reads Jira with each user&#39;s own permissions, and checks them again when a saved baseline is opened. Only project administrators can configure requirement sets or delete finished baselines.</li>
 <li>User fields such as assignee and reporter are never copied. The app itself adds only each baseline creator&#39;s
 account ID, which is erased automatically if the account is closed.</li>
 </ul>
