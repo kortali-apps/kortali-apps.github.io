@@ -25,7 +25,7 @@ footer .bar{display:block}
 <nav><a href="baseline-vault/">Baseline Vault</a><a href="baseline-vault/docs.html">User guide</a><a href="baseline-vault/privacy.html">Privacy</a><a href="baseline-vault/security.html">Security</a><a href="support.html">Support</a></nav></div></header>
 <main>
 <h1>Data Processing Addendum (DPA)</h1>
-<p>Last updated: 2026-11-15</p>
+<p>Last updated: 2026-12-27</p>
 <p>This page is the <strong>Cover Page</strong> of the data processing addendum that ProveCore Apps offers to every customer of
 its apps for Atlassian cloud products. It incorporates by reference the
 <a href="https://bonterms.com/standard/dpa-v2-cover-page-version/">Bonterms Data Protection Addendum, Version 2.0 (Cover Page Version)</a>
@@ -79,6 +79,7 @@ Agreement) or, if later, the date the Customer enters into the Main Agreement;</
 <li>the date the Customer tells us by email to <a href="mailto:hello@provecore.com">hello@provecore.com</a> that it accepts this DPA, giving its legal name;</li>
 <li>the date both parties sign this Cover Page.</li>
 </ol>
+<p>Until the app&#39;s terms on the Atlassian Marketplace name this page, use point 2: one email is enough.</p>
 <p>In each case this Cover Page counts as executed by both parties.</p>
 <h2>Processing details</h2>
 <h3>The parties</h3>
@@ -126,11 +127,11 @@ Agreement) or, if later, the date the Customer enters into the Main Agreement;</
 </thead>
 <tbody><tr>
 <td>Categories of data subjects</td>
-<td>Users of the Customer&#39;s Jira site, and any person whose personal data the Customer puts in the Jira issue fields it selects for a requirement set.</td>
+<td>Users of the Customer&#39;s Jira site, and any person whose personal data is in the recorded issue content or in the names, notes and filters users enter.</td>
 </tr>
 <tr>
 <td>Categories of personal data</td>
-<td><strong>Unique identifiers:</strong> the Atlassian account ID of the user who created a baseline. <strong>User generated content:</strong> the Jira issue fields the Customer selects (for example summary and description), which may contain personal data written in them. The app does not store names, email addresses or avatars, never records user fields (assignee, reporter, user pickers), and stores @mentions as &quot;@user&quot;.</td>
+<td><strong>Unique identifiers:</strong> the Atlassian account ID of the user who created a baseline. <strong>User generated content:</strong> the content of the recorded Jira issues (always key, summary, description, status, priority, type, last-updated time and links with the linked issue&#39;s key, type, status and summary; plus the fields the Customer selects), and the names, notes and filters users enter; all of these may contain personal data written in them. The app does not store names, email addresses or avatars, never records Jira&#39;s user fields (assignee, reporter, user pickers), and stores @mentions as &quot;@user&quot;.</td>
 </tr>
 <tr>
 <td>Sensitive or special categories</td>
@@ -150,7 +151,7 @@ Agreement) or, if later, the date the Customer enters into the Main Agreement;</
 </tr>
 <tr>
 <td>Duration and retention</td>
-<td>For the term of the Main Agreement. Data stays until a project administrator deletes it in the app or the Customer uninstalls the app; Atlassian then deletes the app&#39;s stored data under the Forge platform&#39;s data retention rules. Provider holds no copy. Section 8 of the Bonterms DPA applies.</td>
+<td>For the term of the Main Agreement and, for data still stored after it, until that data is deleted. Data stays until a project administrator deletes it in the app (this needs an active license) or the Customer uninstalls the app; Atlassian then deletes the app&#39;s stored data after 28 days. Exporting data from the app also needs an active license. Provider holds no copy. Section 8 of the Bonterms DPA applies.</td>
 </tr>
 <tr>
 <td>Transfers to Subprocessors</td>
@@ -163,15 +164,15 @@ Agreement) or, if later, the date the Customer enters into the Main Agreement;</
 </tbody></table></div>
 <h2>Security measures</h2>
 <ul>
-<li><strong>Hosting:</strong> Atlassian Forge only (&quot;Runs on Atlassian&quot;). No Provider servers and no third-party services.
+<li><strong>Hosting:</strong> Atlassian Forge only (&quot;Runs on Atlassian&quot;). The app uses no Provider servers and no third-party services.
 Atlassian&#39;s platform encrypts data in transit and at rest.</li>
 <li><strong>No data egress:</strong> the app calls only Atlassian APIs. No analytics, tracking or advertising.</li>
 <li><strong>Access control:</strong> Jira data is read with the permissions of the person using the app, and the content of a saved
 baseline is shown only for issues that person may see in Jira. Creating, changing and
-deleting requirement sets, and deleting baselines, need Jira project administrator rights, checked on the server.</li>
-<li><strong>Data minimisation:</strong> only the issue fields the Customer selects are stored, and personal data is limited as
-described above. Stored account IDs are reported to Atlassian every week and closed accounts are erased.</li>
-<li><strong>No vendor access:</strong> Provider has no access to the data the app stores, and the app writes no personal data to
+deleting requirement sets, and deleting finished baselines, need Jira project administrator rights, checked on the server.</li>
+<li><strong>Data minimisation:</strong> of an issue, only its key, summary, description, status, priority, type, last-updated time, IDs and links are stored, plus the
+fields the Customer selects; personal data is limited as described above. Stored account IDs are reported to Atlassian every week and closed accounts are erased.</li>
+<li><strong>No vendor access:</strong> the app gives Provider no way to view the data it stores, and writes no personal data to
 its logs.</li>
 <li><strong>Integrity:</strong> each baseline carries a chained SHA-256 fingerprint that the app can verify.</li>
 <li><strong>Secure development:</strong> server-side validation of every input, safe CSV and HTML exports, read-only Jira scopes,
@@ -196,13 +197,15 @@ as Section 5.2 of the Bonterms DPA requires, and notifies Atlassian as the Marke
 <td>Atlassian&#39;s infrastructure. App storage follows the data residency of the Customer&#39;s Atlassian site, as provided by Atlassian.</td>
 </tr>
 </tbody></table></div>
-<p>Provider uses no other Subprocessors. Changes are posted on this page and notified as Section 4 of the Bonterms
+<p>The app uses no other Subprocessors. Changes are posted on this page and notified as Section 4 of the Bonterms
 DPA and the additional terms below require.</p>
+<p>Support messages are not needed to run the app: Provider reads them in Algeria, and those sent by
+email pass through Cloudflare (email routing) and Google (Gmail). Please do not send personal data from Jira issues in support messages.</p>
 <h2>Additional terms</h2>
 <p>These terms control over the Bonterms DPA if they conflict:</p>
 <ol>
-<li><strong>Platform.</strong> The app runs entirely on Atlassian&#39;s Forge platform and sends no data outside Atlassian. Provider
-cannot access the data the app stores.</li>
+<li><strong>Platform.</strong> The app runs entirely on Atlassian&#39;s Forge platform and sends no data outside Atlassian. The app
+gives Provider no way to view the data it stores.</li>
 <li><strong>Notices.</strong> Provider sends notices under this DPA, including notices of new Subprocessors and of Security
 Incidents, by email to the contact details the Customer has given Provider or that Provider receives for the
 Customer through the Atlassian Marketplace. Provider also posts Subprocessor changes on this page.</li>
