@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare two Jira exports - ProveCore Apps</title>
+<link rel="icon" href="assets/logo-144.png"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script></head>
+<body><header><div class="bar"><a class="brand" href="https://kortali-apps.github.io/"><img src="assets/logo-144.png" alt="">ProveCore Apps</a>
+<nav><a href="https://kortali-apps.github.io/baseline-vault/index.html">Baseline Vault</a><a href="https://kortali-apps.github.io/baseline-vault/docs.html">User guide</a><a href="https://kortali-apps.github.io/support.html">Support</a></nav></div></header>
+<main>
+<h1>See what changed between two Jira exports</h1>
+<p>Drop two CSV exports and get a clear report of what was added, removed or changed. Free, no account.</p>
+<div class="drops">
+  <label class="drop" id="drop-a"><strong>Earlier</strong><span>Drop a Jira CSV export or a baseline file</span><input type="file" id="file-a" accept=".csv,.json,text/csv,application/json"><span class="name" id="name-a" dir="auto"></span></label>
+  <label class="drop" id="drop-b"><strong>Newer</strong><span>Drop a newer export to compare</span><input type="file" id="file-b" accept=".csv,.json,text/csv,application/json"><span class="name" id="name-b" dir="auto"></span></label>
+</div>
+<p>Your files stay in your browser. Test it: load this page, switch off your internet, then drop your files.</p>
+<p class="muted">No earlier export? Drop today's file, save it as your baseline file, and compare it with a new export next time.</p>
+<p class="muted">In Jira: open your filter or search, choose "•••" or Export, then "Export CSV - all fields" (at most 10,000 issues). Let the same person make both exports, with the same Jira language: dates and visible issues depend on that person. English column names work best. Tried with one real Jira Cloud export (12 issues); not tried with Jira Data Center.</p>
+<p><button type="button" id="sample">Try with sample data</button> <button type="button" id="clear">Clear</button></p>
+<div id="messages" aria-live="polite"></div>
+<section id="baseline" hidden>
+  <h2>Save a baseline file</h2>
+  <p>Keep this file and drop it here later together with a new export. It holds the rows, the time, the chosen columns and a SHA-256 hash of them. The hash shows an accidental change; whoever can edit the file can also compute a new hash. For proof, keep the hash elsewhere, for instance in the approval mail.</p>
+  <details><summary>Columns to save</summary><div id="save-columns" class="columns"></div></details>
+  <p><button type="button" id="save">Download baseline file</button></p>
+  <p id="not-saved" class="muted"></p>
+  <p id="saved-hash" class="hash"></p>
+  <p><button type="button" id="mail" hidden>Copy text for the approval mail</button> <span id="copied" class="muted" aria-live="polite"></span></p>
+  <pre id="mail-text" hidden></pre>
+</section>
+<section id="result" hidden>
+  <h2>What changed</h2>
+  <p id="example" class="msg" hidden><strong>Example with invented data.</strong> It goes away when you choose your own file.</p>
+  <p id="counts"></p>
+  <p id="not-compared" class="muted"></p>
+  <p id="explain" class="muted"></p>
+  <details><summary>Columns to compare</summary><div id="compare-columns" class="columns"></div></details>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Filter by text" aria-label="Filter by text">
+    <select id="kind" aria-label="Kind of change"><option value="">All changes</option><option value="added">Added</option><option value="removed">Removed</option><option value="changed">Changed</option></select>
+    <select id="field" aria-label="Field"></select>
+    <button type="button" id="csv">Download CSV</button>
+    <button type="button" id="report">Download report</button>
+  </div>
+  <p class="muted">Downloads contain what the filter shows. Open the report and print it for paper or PDF. In the CSV, some signs are changed so that spreadsheets do not run them as formulas.</p>
+  <div id="items"></div>
+</section>
+<p class="more">Want this inside Jira, with each reader's own permissions? <a href="https://kortali-apps.github.io/baseline-vault/index.html">Baseline Vault</a></p>
+</main>
+<footer><div class="bar">© 2026 ProveCore Apps. Independent developer; not affiliated with or endorsed by Atlassian.
+Atlassian and Jira are trademarks of Atlassian.</div></footer>
+</body></html>
